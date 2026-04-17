@@ -1,0 +1,89 @@
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background: #0f0f1a;
+    background-image: radial-gradient(circle, #7979a9 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #adadaf;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 50px;
+}
+
+output { display: flex; } 
+figure { text-align: center; }
+
+section {
+    background: #1c1c39;
+    background-size: 32px 32px;
+    border-radius: 20px;
+
+    width: 80vw;
+    height: 40vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.target {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 50%;
+
+    width: 4rem;
+    height: 4rem;
+    animation: pop 0.18s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.target::before {
+    content: '';
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+}
+
+.target.close {
+    animation: unpop 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button {
+    background: #adadaf;
+    color: black;
+
+    margin: 20px;
+    border: none;
+    border-radius: 10px;
+    width: 100px;
+    height: 35px;
+
+    font-size: large;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: rgb(0, 0, 181);
+    transition: 0.15s;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.9);
+    background: rgb(0, 95, 0);
+    transition: 0.15s;
+    color: white;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
+}
+
+@keyframes unpop {
+    from { transform: scale(1); }
+    to   { transform: scale(0); }
+}
+
